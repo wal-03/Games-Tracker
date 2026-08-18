@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Game Tracker &amp; Save File Master Guide</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            .container { box-shadow: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+            .game-card, .playlist-table { page-break-inside: avoid; border: 1px solid #ccc !important; background: #fafafa !important; }
+            .no-print { display: none !important; }
+            input[type="text"], select { border: none !important; background: transparent !important; appearance: none; -webkit-appearance: none; color: #000 !important; }
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+            line-height: 1.5; 
+            background-color: #121212; 
+            color: #e0e0e0; 
+            margin: 0; 
+            padding: 12px; 
+            font-size: 13px; 
+        }
+
+        .container { 
+            max-width: 900px; 
+            width: 100%;
+            margin: 0 auto; 
+            background: #1e1e1e; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); 
+        }
+
+        h1 { color: #4dabf7; border-bottom: 2px solid #333; padding-bottom: 8px; margin-top: 0; font-size: 18px; word-break: break-word; }
+        h2 { color: #ffd43b; margin-top: 22px; margin-bottom: 12px; font-size: 15px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        
+        .rule-box { background: #262c36; border-left: 4px solid #4dabf7; padding: 12px; margin: 15px 0; border-radius: 0 6px 6px 0; word-break: break-word; }
+        .game-card { background: #252525; border: 1px solid #333; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+        .game-title { font-size: 14px; font-weight: bold; color: #69db7c; margin-bottom: 6px; }
+        
+        code { 
+            background: #0d0d0d; 
+            color: #ff8787; 
+            padding: 2px 5px; 
+            border-radius: 4px; 
+            font-family: Consolas, monospace; 
+            font-size: 11.5px;
+            word-break: break-all;
+            display: inline-block;
+            max-width: 100%;
+        }
+        
+        .playlist-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .playlist-table th, .playlist-table td { padding: 8px; text-align: left; border-bottom: 1px solid #333; vertical-align: middle; }
+        .playlist-table th { background: #2b2b2b; color: #4dabf7; font-weight: 600; }
+        .playlist-table tr:hover { background: #262626; }
+        
+        .status-select { 
+            width: 100%;
+            padding: 6px 8px; 
+            border-radius: 5px; 
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .status-select[data-status="played"] { background: #1b4332; color: #74c69d; border: 1px solid #2d6a4f; }
+        .status-select[data-status="backlog"] { background: #3d1f1f; color: #ff8787; border: 1px solid #7f2424; }
+        .status-select[data-status="playing"] { background: #3d2b1f; color: #f08c00; border: 1px solid #7f4f24; }
+        
+        .status-select option { background: #1e1e1e; color: #e0e0e0; font-weight: normal; }
+
+        .hours-input { 
+            background: #121212; 
+            border: 1px solid #444; 
+            color: #e0e0e0; 
+            padding: 6px 8px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            width: 100%; 
+        }
+        .hours-input:focus { border-color: #4dabf7; outline: none; }
+        
+        ol { padding-left: 18px; margin: 4px 0; }
+        li { margin-bottom: 4px; }
+        p { margin: 4px 0; word-break: break-word; }
+
+        /* Optimasi Tampilan Mobile / HP */
+        @media (max-width: 600px) {
+            body { padding: 8px; }
+            .container { padding: 14px; }
+            
+            .playlist-table thead { display: none; }
+            .playlist-table, .playlist-table tbody, .playlist-table tr, .playlist-table td { 
+                display: block; 
+                width: 100%; 
+            }
+            .playlist-table tr { 
+                margin-bottom: 12px; 
+                background: #252525; 
+                border: 1px solid #333; 
+                border-radius: 6px; 
+                padding: 8px 10px; 
+            }
+            .playlist-table td { 
+                padding: 4px 0; 
+                border-bottom: none; 
+            }
+            .playlist-table td:first-child { 
+                font-size: 13.5px; 
+                color: #fff; 
+                padding-bottom: 6px; 
+                border-bottom: 1px solid #333; 
+                margin-bottom: 6px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Game Tracker &amp; Lokasi Save File SteamRIP</h1>
+
+    <h2>🎮 Game Playlist &amp; Gameplay Tracker</h2>
+    <p class="no-print" style="color: #aaa; font-size: 11.5px;">Pilihan <strong>Dropdown Status</strong> dan <strong>Gameplay Time</strong> tersimpan otomatis di browser secara lokal via <code>localStorage</code>.</p>
+    
+    <table class="playlist-table">
+        <thead>
+            <tr>
+                <th style="width: 35%;">Game</th>
+                <th style="width: 30%;">Status (Dropdown)</th>
+                <th style="width: 35%;">Gameplay Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Spider-Man 2</strong></td>
+                <td>
+                    <select class="status-select" id="s_spiderman2" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_spiderman2" placeholder="contoh: 25 hours" value="24 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>God Of War Ragnarök</strong></td>
+                <td>
+                    <select class="status-select" id="s_gowr" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_gowr" placeholder="contoh: 40 hours" value="24 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Ghost of Tsushima</strong></td>
+                <td>
+                    <select class="status-select" id="s_got" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_got" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Resident Evil 2 Remake</strong></td>
+                <td>
+                    <select class="status-select" id="s_re2" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_re2" placeholder="contoh: 12 hours" value="12 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Resident Evil 4 Remake</strong></td>
+                <td>
+                    <select class="status-select" id="s_re4" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_re4" placeholder="contoh: 20 hours" value="16 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Resident Evil 7</strong></td>
+                <td>
+                    <select class="status-select" id="s_re7" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_re7" placeholder="contoh: 10 hours" value="12 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Resident Evil Village (RE 8)</strong></td>
+                <td>
+                    <select class="status-select" id="s_re8" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_re8" placeholder="contoh: 14 hours" value="12 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Resident Evil Requiem</strong></td>
+                <td>
+                    <select class="status-select" id="s_rereq" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_rereq" placeholder="contoh: 8 hours" value="12 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>The Last of Us Part I</strong></td>
+                <td>
+                    <select class="status-select" id="s_tlou1" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_tlou1" value="15 hours 35 mins gameplay"></td>
+            </tr>
+            <tr>
+                <td><strong>The Last of Us Part II</strong></td>
+                <td>
+                    <select class="status-select" id="s_tlou2" data-status="playing">
+                        <option value="playing" selected="selected">⏳ Sedang Dimainkan</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_tlou2" value="10 hours 13 mins gameplay"></td>
+            </tr>
+            <tr>
+                <td><strong>Red Dead Redemption 2</strong></td>
+                <td>
+                    <select class="status-select" id="s_rdr2" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_rdr2" placeholder="contoh: 60 hours" value="71 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Clair Obscur: Expedition 33</strong></td>
+                <td>
+                    <select class="status-select" id="s_clairobs" data-status="played">
+                        <option value="played" selected="selected">✅ Played / Tamat</option>
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_clairobs" placeholder="contoh: 30 hours" value="26 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Elden Ring</strong></td>
+                <td>
+                    <select class="status-select" id="s_elden" data-status="playing">
+                        <option value="backlog">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing" selected="selected">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_elden" placeholder="Belum main" value="8 hours"></td>
+            </tr>
+            <tr>
+                <td><strong>Cyberpunk 2077</strong></td>
+                <td>
+                    <select class="status-select" id="s_cp2077" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_cp2077" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Hades</strong></td>
+                <td>
+                    <select class="status-select" id="s_hades" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_hades" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Hollow Knight</strong></td>
+                <td>
+                    <select class="status-select" id="s_hk" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_hk" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Horizon Zero Dawn</strong></td>
+                <td>
+                    <select class="status-select" id="s_hzd" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_hzd" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Horizon Forbidden West</strong></td>
+                <td>
+                    <select class="status-select" id="s_hfw" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_hfw" placeholder="Belum main"></td>
+            </tr>
+            <tr>
+                <td><strong>Lego Batman Legacy of The Dark Knight</strong></td>
+                <td>
+                    <select class="status-select" id="s_legobm" data-status="backlog">
+                        <option value="backlog" selected="selected">❌ Backlog / Belum</option>
+                        <option value="played">✅ Played / Tamat</option>
+                        <option value="playing">⏳ Sedang Dimainkan</option>
+                    </select>
+                </td>
+                <td><input type="text" class="hours-input" id="h_legobm" placeholder="Belum main"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>📂 Master Guide: Lokasi &amp; Cara Pindah Save Game</h2>
+
+    <div class="rule-box">
+        <strong>Aturan Utama Transfer (Golden Rule):</strong>
+        <ol>
+            <li><strong>Prime PC 2:</strong> Buka game di PC 2 sekali sampai bikin checkpoint/save baru, lalu keluar game.</li>
+            <li><strong>Salin Isinya Saja:</strong> Buka folder nomor ID di PC 1, copy seluruh file di dalamnya, lalu paste ke dalam folder nomor ID baru di PC 2.</li>
+            <li><strong>Cek ID Emulator:</strong> Jika save terbaca corrupt, samakan nilai <code>AccountId</code> / <code>SteamId</code> di file <code>steam_emu.ini</code> atau <code>configs.user.ini</code> antara kedua PC.</li>
+        </ol>
+    </div>
+
+    <!-- TLOU 2 -->
+    <div class="game-card">
+        <div class="game-title">1. The Last of Us Part II (SteamRIP)</div>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part II\users\[ID]\savedata\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 sampai cutscene/checkpoint awal selesai.</li>
+            <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part II\users</code> di PC 2.</li>
+            <li>Buka folder ID baru yang terbuat, masuk ke subfolder <code>savedata</code>.</li>
+            <li>Copy seluruh file di dalam folder <code>savedata</code> PC 1 lalu paste (replace) ke folder <code>savedata</code> PC 2.</li>
+        </ol>
+    </div>
+
+    <!-- TLOU 1 -->
+    <div class="game-card">
+        <div class="game-title">2. The Last of Us Part I</div>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part I\users\[ID]\savedata\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 sampai prologue/auto-save pertama selesai.</li>
+            <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part I\users</code> di PC 2.</li>
+            <li>Masuk ke folder ID baru, lalu buka subfolder <code>savedata</code>.</li>
+            <li>Copy semua file (<code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>) dari PC 1 ke folder <code>savedata</code> PC 2.</li>
+        </ol>
+    </div>
+
+    <!-- Miles Morales -->
+    <div class="game-card">
+        <div class="game-title">3. Marvel's Spider-Man: Miles Morales</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man Miles Morales\[SteamID64]\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 hingga auto-save pertama selesai.</li>
+            <li>Buka <code>Documents\Marvel's Spider-Man Miles Morales</code> di PC 2.</li>
+            <li>Copy seluruh file di dalam folder angka PC 1 (<code>slot0-s.save</code>, file backup, dll).</li>
+            <li>Paste ke dalam folder angka di PC 2. <em>(Hapus file <code>-userprefs.save</code> jika game crash karena beda spesifikasi GPU)</em>.</li>
+        </ol>
+    </div>
+
+    <!-- GoW Ragnarok -->
+    <div class="game-card">
+        <div class="game-title">4. God of War Ragnarök</div>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\God of War Ragnarök\6144\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 sampai checkpoint pertama.</li>
+            <li>Buka <code>%USERPROFILE%\Saved Games\God of War Ragnarök</code> di PC 2.</li>
+            <li>Copy semua file <code>GOWRSAVE...</code> dan <code>userpreferences</code> dari folder <code>6144</code> di PC 1.</li>
+            <li>Paste ke dalam folder ID di PC 2.</li>
+        </ol>
+    </div>
+
+    <!-- RE 4 / 7 / 8 -->
+    <div class="game-card">
+        <div class="game-title">5. Resident Evil 4 Remake (dan RE 7 / RE 8 RUNE)</div>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\Public\Documents\Steam\RUNE\2050650\remote\win64_save\</code></p>
+        <ol>
+            <li>Copy isi folder <code>win64_save</code> (file <code>data000.bin</code>, <code>data001slot.bin</code>) dari PC 1.</li>
+            <li>Paste ke direktori yang sama di PC 2: <code>C:\Users\Public\Documents\Steam\RUNE\2050650\remote\win64_save\</code>.</li>
+            <li>Buka <code>steam_emu.ini</code> di folder game utama PC 1 dan PC 2, pastikan baris <code>AccountId=</code> bernilai sama.</li>
+        </ol>
+    </div>
+
+    <!-- RE Requiem -->
+    <div class="game-card">
+        <div class="game-title">6. Resident Evil Requiem</div>
+        <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3764200\remote\win64_save\</code></p>
+        <ol>
+            <li>Buka path <code>%AppData%\Roaming\GSE Saves\3764200\remote\win64_save</code> di PC 2 via <code>Win + R</code>.</li>
+            <li>Copy seluruh file save dari PC 1 ke path tersebut.</li>
+            <li>Pastikan ID emulator pada <code>steam_settings</code> di folder game kedua PC bernilai sama.</li>
+        </ol>
+    </div>
+
+    <!-- Clair Obscur -->
+    <div class="game-card">
+        <div class="game-title">7. Clair Obscur: Expedition 33</div>
+        <p><strong>Lokasi Path:</strong> <code>%LocalAppData%\Sandfall\Saved\SaveGames\[NumberedFolder]\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 sekali agar struktur folder UE5 terbuat.</li>
+            <li>Buka <code>%LocalAppData%\Sandfall\Saved\SaveGames</code> di kedua PC.</li>
+            <li>Buka folder angka di PC 1, copy semua file <code>.sav</code> (seperti <code>SaveContainer.sav</code>, <code>EXPEDITION_0.sav</code>).</li>
+            <li>Paste ke folder angka yang dibuat di PC 2.</li>
+        </ol>
+    </div>
+
+    <!-- 007 First Light -->
+    <div class="game-card">
+        <div class="game-title">8. 007 First Light</div>
+        <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3768760\remote\</code></p>
+        <ol>
+            <li>Copy semua file (<code>KntSlotSaveFile-0</code>, <code>KntProfileSaveFile</code>, <code>SystemData</code>) dari PC 1.</li>
+            <li>Paste ke <code>%AppData%\Roaming\GSE Saves\3768760\remote\</code> di PC 2.</li>
+            <li>Buka <code>007 First Light\Retail\steam_settings\configs.user.ini</code> di PC 2 dan samakan nilai <code>account_steamid=</code> dengan PC 1.</li>
+        </ol>
+    </div>
+
+    <!-- PRAGMATA -->
+    <div class="game-card">
+        <div class="game-title">9. PRAGMATA</div>
+        <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3357650\remote\win64_save\</code></p>
+        <ol>
+            <li>Jalankan game di PC 2 sampai checkpoint awal.</li>
+            <li>Buka <code>%AppData%\Roaming\GSE Saves\3357650\remote\win64_save</code> di PC 2.</li>
+            <li>Copy seluruh file save dari PC 1 lalu paste (replace) ke folder PC 2.</li>
+            <li>Samakan ID pada <code>steam_settings</code> jika save game tidak terbaca.</li>
+        </ol>
+    </div>
+
+</div>
+
+<script>
+    // Menyimpan & Memuat Gameplay Time
+    document.querySelectorAll('.hours-input').forEach(input => {
+        const savedValue = localStorage.getItem(input.id);
+        if (savedValue !== null) {
+            input.value = savedValue;
+        }
+        input.addEventListener('input', (e) => {
+            localStorage.setItem(e.target.id, e.target.value);
+        });
+    });
+
+    // Menyimpan, Memuat, & Mengubah Warna Dropdown Status
+    document.querySelectorAll('.status-select').forEach(select => {
+        const savedStatus = localStorage.getItem(select.id);
+        if (savedStatus !== null) {
+            select.value = savedStatus;
+        }
+        
+        const updateColor = (el) => {
+            el.setAttribute('data-status', el.value);
+        };
+        
+        updateColor(select);
+
+        select.addEventListener('change', (e) => {
+            localStorage.setItem(e.target.id, e.target.value);
+            updateColor(e.target);
+        });
+    });
+</script>
+
+
+</body></html>
