@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<html lang="id">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Game Tracker &amp; Save File Master Guide</title>
@@ -373,12 +373,14 @@
     <!-- TLOU 2 -->
     <div class="game-card">
         <div class="game-title">1. The Last of Us Part II (SteamRIP)</div>
-        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part II\users\[ID]\savedata\</code></p>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part II\users\[ID]\savedata\</code> (Shortcut: <code>%USERPROFILE%\Saved Games\The Last of Us Part II\users</code>)</p>
+        <p><strong>Struktur File:</strong> <code>SAVEFILE0P</code> (slot save), <code>SAVEDATA.BIN</code> (metadata profil), dan <code>userprefs</code> (setting kontrol/gameplay).</p>
         <ol>
-            <li>Jalankan game di PC 2 sampai cutscene/checkpoint awal selesai.</li>
-            <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part II\users</code> di PC 2.</li>
-            <li>Buka folder ID baru yang terbuat, masuk ke subfolder <code>savedata</code>.</li>
-            <li>Copy seluruh file di dalam folder <code>savedata</code> PC 1 lalu paste (replace) ke folder <code>savedata</code> PC 2.</li>
+            <li><strong>Tahap 1 (PC 2):</strong> Install dan jalankan game di PC 2 hingga prologue Jackson / auto-save pertama selesai, lalu keluar ke desktop.</li>
+            <li><strong>Tahap 2 (Buka Direktori):</strong> Tekan <code>Win + R</code> di PC 2, masukkan <code>%USERPROFILE%\Saved Games\The Last of Us Part II\users</code>.</li>
+            <li><strong>Tahap 3 (Salin File):</strong> Buka folder nomor ID di PC 1, masuk ke subfolder <code>savedata</code>, copy seluruh file di dalamnya.</li>
+            <li><strong>Tahap 4 (Replace):</strong> Buka folder nomor ID baru yang dibuat PC 2, masuk ke subfolder <code>savedata</code>-nya, lalu paste &amp; replace semua file.</li>
+            <li><strong>Troubleshooting Corrupt:</strong> Jika save tidak terbaca atau muncul notifikasi corrupt, buka file <code>steam_emu.ini</code> di folder instalasi game utama (tempat <code>tlou-ii.exe</code> berada) pada PC 2, lalu samakan baris <code>AccountId=</code> atau <code>SteamId=</code> dengan yang ada di PC 1.</li>
         </ol>
     </div>
 
