@@ -91,7 +91,6 @@
         li { margin-bottom: 4px; }
         p { margin: 4px 0; word-break: break-word; }
 
-        /* Optimasi Tampilan Mobile / HP */
         @media (max-width: 600px) {
             body { padding: 8px; }
             .container { padding: 14px; }
@@ -365,129 +364,144 @@
         <strong>Aturan Utama Transfer (Golden Rule):</strong>
         <ol>
             <li><strong>Prime PC 2:</strong> Buka game di PC 2 sekali sampai bikin checkpoint/save baru, lalu keluar game.</li>
-            <li><strong>Salin Isinya Saja:</strong> Buka folder nomor ID di PC 1, copy seluruh file di dalamnya, lalu paste ke dalam folder nomor ID baru di PC 2.</li>
+            <li><strong>Salin Isinya Saja:</strong> Buka folder nomor ID di PC 1, copy seluruh file/subfolder di dalamnya, lalu paste ke dalam folder nomor ID baru di PC 2.</li>
             <li><strong>Cek ID Emulator:</strong> Jika save terbaca corrupt, samakan nilai <code>AccountId</code> / <code>SteamId</code> di file <code>steam_emu.ini</code> atau <code>configs.user.ini</code> antara kedua PC.</li>
+        </ol>
+    </div>
+
+    <!-- Marvel's Spider-Man 2 -->
+    <div class="game-card">
+        <div class="game-title">1. Marvel's Spider-Man 2 (SteamRIP)</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man 2\[SteamID64]\</code></p>
+        <p><strong>Isi File:</strong> <code>slot1-autosave.save</code>, <code>slot1-autosave.save.backup01-10</code>, <code>slot1-manual-0.save</code>, dan <code>prefs-autosave.save</code>.</p>
+        <ol>
+            <li>Jalankan game di PC 2 hingga cutscene/prologue awal selesai.</li>
+            <li>Buka <code>Documents\Marvel's Spider-Man 2</code> di PC 2.</li>
+            <li>Copy seluruh file save dari folder angka PC 1, lalu paste &amp; replace ke folder angka di PC 2.</li>
+        </ol>
+    </div>
+
+    <!-- Marvel's Spider-Man Miles Morales -->
+    <div class="game-card">
+        <div class="game-title">2. Marvel's Spider-Man: Miles Morales</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man Miles Morales\[SteamID64]\</code></p>
+        <p><strong>Isi File:</strong> <code>slot0-s.save</code>, backup 01-10, manual save, dan <code>-userprefs.save</code>.</p>
+        <ol>
+            <li>Jalankan game di PC 2 hingga auto-save pertama selesai.</li>
+            <li>Buka <code>Documents\Marvel's Spider-Man Miles Morales</code> di PC 2.</li>
+            <li>Copy seluruh file di dalam folder angka PC 1 dan paste ke folder angka PC 2. <em>(Hapus <code>-userprefs.save</code> jika game crash karena beda monitor/GPU)</em>.</li>
         </ol>
     </div>
 
     <!-- Ghost of Tsushima -->
     <div class="game-card">
-        <div class="game-title">1. Ghost of Tsushima DIRECTOR'S CUT (SteamRIP)</div>
+        <div class="game-title">3. Ghost of Tsushima DIRECTOR'S CUT</div>
         <p><strong>Lokasi Path:</strong> <code>Documents\Ghost of Tsushima DIRECTOR'S CUT\[SteamID64]\</code></p>
-        <p><strong>Isi File:</strong> Berisi file slot save (seperti <code>manualbackup0000.sav</code>, <code>autosave0000.sav</code>) dan <code>userprefs.sav</code>.</p>
+        <p><strong>Isi File:</strong> <code>auto.sav</code> dan <code>backup_00.sav</code> s/d <code>backup_09.sav</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 hingga prologue Komoda Beach selesai atau mencapai checkpoint pertama, lalu keluar game.</li>
+            <li>Jalankan game di PC 2 sampai Komoda Beach / checkpoint pertama.</li>
             <li>Buka <code>Documents\Ghost of Tsushima DIRECTOR'S CUT</code> di PC 2.</li>
-            <li>Buka folder angka SteamID di PC 1, copy semua file <code>.sav</code> di dalamnya.</li>
-            <li>Paste ke dalam folder angka SteamID baru yang dibuat oleh PC 2 (pilih Replace/Timpa).</li>
-            <li><em>Tips:</em> Jika game crash saat baru dibuka di PC 2, hapus file <code>userprefs.sav</code> saja agar setting grafis menyesuaikan GPU baru.</li>
+            <li>Copy semua file <code>.sav</code> dari folder ID PC 1 dan paste ke folder ID PC 2.</li>
         </ol>
     </div>
 
-    <!-- TLOU 2 -->
+    <!-- The Last of Us Part II -->
     <div class="game-card">
-        <div class="game-title">2. The Last of Us Part II (SteamRIP)</div>
+        <div class="game-title">4. The Last of Us Part II (SteamRIP)</div>
         <p><strong>Lokasi Path:</strong> <code>Documents\The Last of Us Part II\[SteamID / Folder Angka]\</code></p>
-        <p><strong>Isi File:</strong> Berisi file slot save (<code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>, dll).</p>
+        <p><strong>Isi File:</strong> File slot save (<code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>, dll).</p>
         <ol>
-            <li>Jalankan game di PC 2 hingga prologue/auto-save pertama selesai, lalu keluar ke desktop.</li>
+            <li>Jalankan game di PC 2 hingga auto-save pertama Jackson selesai.</li>
             <li>Buka <code>Documents\The Last of Us Part II</code> di PC 2.</li>
-            <li>Buka folder ID/angka di PC 1, copy seluruh file save di dalamnya.</li>
-            <li>Paste ke dalam folder ID/angka yang dibuat oleh PC 2 (pilih Replace/Timpa).</li>
-            <li><em>Jika save tidak terdeteksi:</em> Buka <code>steam_emu.ini</code> di folder instalasi game PC 1 dan PC 2, pastikan baris <code>AccountId=</code> bernilai sama persis.</li>
+            <li>Copy seluruh file save dari folder angka PC 1 lalu paste ke folder angka PC 2.</li>
         </ol>
     </div>
 
-    <!-- TLOU 1 -->
+    <!-- The Last of Us Part I -->
     <div class="game-card">
-        <div class="game-title">3. The Last of Us Part I</div>
+        <div class="game-title">5. The Last of Us Part I</div>
         <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part I\users\[ID]\savedata\</code></p>
+        <p><strong>Isi File:</strong> <code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>, dll.</p>
         <ol>
-            <li>Jalankan game di PC 2 sampai prologue/auto-save pertama selesai.</li>
+            <li>Jalankan game di PC 2 sampai auto-save prologue selesai.</li>
             <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part I\users</code> di PC 2.</li>
-            <li>Masuk ke folder ID baru, lalu buka subfolder <code>savedata</code>.</li>
-            <li>Copy semua file (<code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>) dari PC 1 ke folder <code>savedata</code> PC 2.</li>
+            <li>Copy seluruh isi folder <code>savedata</code> dari PC 1 ke folder <code>savedata</code> PC 2.</li>
         </ol>
     </div>
 
-    <!-- Miles Morales -->
+    <!-- God of War Ragnarok -->
     <div class="game-card">
-        <div class="game-title">4. Marvel's Spider-Man: Miles Morales</div>
-        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man Miles Morales\[SteamID64]\</code></p>
-        <ol>
-            <li>Jalankan game di PC 2 hingga auto-save pertama selesai.</li>
-            <li>Buka <code>Documents\Marvel's Spider-Man Miles Morales</code> di PC 2.</li>
-            <li>Copy seluruh file di dalam folder angka PC 1 (<code>slot0-s.save</code>, file backup, dll).</li>
-            <li>Paste ke dalam folder angka di PC 2. <em>(Hapus file <code>-userprefs.save</code> jika game crash karena beda spesifikasi GPU)</em>.</li>
-        </ol>
-    </div>
-
-    <!-- GoW Ragnarok -->
-    <div class="game-card">
-        <div class="game-title">5. God of War Ragnarök</div>
+        <div class="game-title">6. God of War Ragnarök</div>
         <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\God of War Ragnarök\6144\</code></p>
+        <p><strong>Isi File:</strong> <code>GOWRSAVE0</code> s/d <code>GOWRSAVE70</code> dan <code>userpreferences</code>.</p>
         <ol>
             <li>Jalankan game di PC 2 sampai checkpoint pertama.</li>
             <li>Buka <code>%USERPROFILE%\Saved Games\God of War Ragnarök</code> di PC 2.</li>
-            <li>Copy semua file <code>GOWRSAVE...</code> dan <code>userpreferences</code> dari folder <code>6144</code> di PC 1.</li>
-            <li>Paste ke dalam folder ID di PC 2.</li>
+            <li>Copy seluruh file dari folder <code>6144</code> di PC 1 ke folder ID di PC 2.</li>
         </ol>
     </div>
 
-    <!-- RE 4 / 7 / 8 -->
+    <!-- Resident Evil Series -->
     <div class="game-card">
-        <div class="game-title">6. Resident Evil 4 Remake (dan RE 7 / RE 8 RUNE)</div>
-        <p><strong>Lokasi Path:</strong> <code>C:\Users\Public\Documents\Steam\RUNE\2050650\remote\win64_save\</code></p>
+        <div class="game-title">7. Resident Evil 4 Remake, RE 7, &amp; RE Village (RUNE / Steam)</div>
+        <p><strong>Lokasi Path (Sesuai AppID):</strong></p>
+        <ul>
+            <li>RE 7: <code>C:\Users\Public\Documents\Steam\RUNE\418370\remote\win64_save\</code></li>
+            <li>RE Village: <code>C:\Users\Public\Documents\Steam\RUNE\1196590\remote\win64_save\</code></li>
+            <li>RE 4 Remake: <code>C:\Users\Public\Documents\Steam\RUNE\2050650\remote\win64_save\</code></li>
+        </ul>
+        <p><strong>Isi File:</strong> <code>data000.bin</code>, <code>data00-1.bin</code>, dan slot <code>dataXXXslot.bin</code>.</p>
         <ol>
-            <li>Copy isi folder <code>win64_save</code> (file <code>data000.bin</code>, <code>data001slot.bin</code>) dari PC 1.</li>
-            <li>Paste ke direktori yang sama di PC 2: <code>C:\Users\Public\Documents\Steam\RUNE\2050650\remote\win64_save\</code>.</li>
-            <li>Buka <code>steam_emu.ini</code> di folder game utama PC 1 dan PC 2, pastikan baris <code>AccountId=</code> bernilai sama.</li>
+            <li>Copy seluruh file <code>.bin</code> di dalam folder <code>win64_save</code> game terkait dari PC 1.</li>
+            <li>Paste ke direktori <code>win64_save</code> yang sesuai di PC 2.</li>
+            <li>Buka <code>steam_emu.ini</code> di folder instalasi game PC 1 dan PC 2, pastikan baris <code>AccountId=</code> bernilai sama.</li>
         </ol>
     </div>
 
-    <!-- RE Requiem -->
+    <!-- Resident Evil Requiem -->
     <div class="game-card">
-        <div class="game-title">7. Resident Evil Requiem</div>
+        <div class="game-title">8. Resident Evil Requiem</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3764200\remote\win64_save\</code></p>
+        <p><strong>Isi File:</strong> <code>data000.bin</code>, <code>data00-1.bin</code>, dan <code>data001Slot.bin</code> s/d <code>data016Slot.bin</code>.</p>
         <ol>
             <li>Buka path <code>%AppData%\Roaming\GSE Saves\3764200\remote\win64_save</code> di PC 2 via <code>Win + R</code>.</li>
-            <li>Copy seluruh file save dari PC 1 ke path tersebut.</li>
-            <li>Pastikan ID emulator pada <code>steam_settings</code> di folder game kedua PC bernilai sama.</li>
+            <li>Copy seluruh file <code>.bin</code> dari PC 1 ke folder tersebut di PC 2.</li>
         </ol>
     </div>
 
-    <!-- Clair Obscur -->
+    <!-- Clair Obscur Expedition 33 -->
     <div class="game-card">
-        <div class="game-title">8. Clair Obscur: Expedition 33</div>
-        <p><strong>Lokasi Path:</strong> <code>%LocalAppData%\Sandfall\Saved\SaveGames\[NumberedFolder]\</code></p>
+        <div class="game-title">9. Clair Obscur: Expedition 33</div>
+        <p><strong>Lokasi Path:</strong> <code>%LocalAppData%\Sandfall\Saved\SaveGames\[SteamID]\Backup\</code></p>
+        <p><strong>Isi File:</strong> <code>SavesContainer.sav</code> dan seluruh rolling backup <code>EXPEDITION_0_xxxx.sav</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 sekali agar struktur folder UE5 terbuat.</li>
+            <li>Jalankan game di PC 2 sekali agar struktur folder dibuat.</li>
             <li>Buka <code>%LocalAppData%\Sandfall\Saved\SaveGames</code> di kedua PC.</li>
-            <li>Buka folder angka di PC 1, copy semua file <code>.sav</code> (seperti <code>SaveContainer.sav</code>, <code>EXPEDITION_0.sav</code>).</li>
-            <li>Paste ke folder angka yang dibuat di PC 2.</li>
+            <li>Copy seluruh file <code>.sav</code> dan subfolder <code>Backup</code> dari folder ID PC 1 ke folder ID baru di PC 2.</li>
         </ol>
     </div>
 
     <!-- 007 First Light -->
     <div class="game-card">
-        <div class="game-title">9. 007 First Light</div>
+        <div class="game-title">10. 007 First Light</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3768760\remote\</code></p>
+        <p><strong>Isi Folder:</strong> Subfolder <code>KntProfileSaveFile</code>, <code>KntSlotSaveFile-0</code>, <code>LocalProfile</code>, <code>SystemData</code>, dll.</p>
         <ol>
-            <li>Copy semua file (<code>KntSlotSaveFile-0</code>, <code>KntProfileSaveFile</code>, <code>SystemData</code>) dari PC 1.</li>
+            <li>Copy seluruh **folder** yang ada di dalam <code>remote\</code> dari PC 1.</li>
             <li>Paste ke <code>%AppData%\Roaming\GSE Saves\3768760\remote\</code> di PC 2.</li>
-            <li>Buka <code>007 First Light\Retail\steam_settings\configs.user.ini</code> di PC 2 dan samakan nilai <code>account_steamid=</code> dengan PC 1.</li>
+            <li>Samakan nilai <code>account_steamid=</code> di file <code>007 First Light\Retail\steam_settings\configs.user.ini</code> antara PC 1 dan PC 2.</li>
         </ol>
     </div>
 
     <!-- PRAGMATA -->
     <div class="game-card">
-        <div class="game-title">10. PRAGMATA</div>
+        <div class="game-title">11. PRAGMATA</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3357650\remote\win64_save\</code></p>
+        <p><strong>Isi File:</strong> <code>data000.bin</code>, <code>data00-1.bin</code>, dan <code>data001Slot.bin</code>.</p>
         <ol>
             <li>Jalankan game di PC 2 sampai checkpoint awal.</li>
             <li>Buka <code>%AppData%\Roaming\GSE Saves\3357650\remote\win64_save</code> di PC 2.</li>
-            <li>Copy seluruh file save dari PC 1 lalu paste (replace) ke folder PC 2.</li>
-            <li>Samakan ID pada <code>steam_settings</code> jika save game tidak terbaca.</li>
+            <li>Copy seluruh file <code>.bin</code> dari PC 1 dan paste (replace) ke folder PC 2.</li>
         </ol>
     </div>
 
