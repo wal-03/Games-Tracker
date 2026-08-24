@@ -27,7 +27,7 @@
 
         .container { 
             max-width: 900px; 
-            width: 100%;
+            width: 100%; 
             margin: 0 auto; 
             background: #1e1e1e; 
             padding: 20px; 
@@ -48,10 +48,10 @@
             padding: 2px 5px; 
             border-radius: 4px; 
             font-family: Consolas, monospace; 
-            font-size: 11.5px;
-            word-break: break-all;
-            display: inline-block;
-            max-width: 100%;
+            font-size: 11.5px; 
+            word-break: break-all; 
+            display: inline-block; 
+            max-width: 100%; 
         }
         
         .playlist-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -60,14 +60,14 @@
         .playlist-table tr:hover { background: #262626; }
         
         .status-select { 
-            width: 100%;
+            width: 100%; 
             padding: 6px 8px; 
             border-radius: 5px; 
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            outline: none;
-            transition: all 0.2s ease;
+            font-size: 12px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            outline: none; 
+            transition: all 0.2s ease; 
         }
 
         .status-select[data-status="played"] { background: #1b4332; color: #74c69d; border: 1px solid #2d6a4f; }
@@ -87,7 +87,7 @@
         }
         .hours-input:focus { border-color: #4dabf7; outline: none; }
         
-        ol { padding-left: 18px; margin: 4px 0; }
+        ol, ul { padding-left: 18px; margin: 4px 0; }
         li { margin-bottom: 4px; }
         p { margin: 4px 0; word-break: break-word; }
 
@@ -369,31 +369,33 @@
         </ol>
     </div>
 
-    <!-- Marvel's Spider-Man 2 -->
+    <!-- 1. The Last of Us Part I -->
     <div class="game-card">
-        <div class="game-title">1. Marvel's Spider-Man 2 (SteamRIP)</div>
-        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man 2\[SteamID64]\</code></p>
-        <p><strong>Isi File:</strong> <code>slot1-autosave.save</code>, <code>slot1-autosave.save.backup01-10</code>, <code>slot1-manual-0.save</code>, dan <code>prefs-autosave.save</code>.</p>
+        <div class="game-title">1. The Last of Us Part I</div>
+        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part I\users\[ID]\savedata\</code></p>
+        <p><strong>Isi Folder:</strong> Subfolder <code>SAVEFILE00</code>, <code>SAVEFILE0A</code>, <code>SAVEFILE0P</code>, <code>SAVEFILE01</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 hingga cutscene/prologue awal selesai.</li>
-            <li>Buka <code>Documents\Marvel's Spider-Man 2</code> di PC 2.</li>
-            <li>Copy seluruh file save dari folder angka PC 1, lalu paste &amp; replace ke folder angka di PC 2.</li>
+            <li>Jalankan game di PC 2 sampai auto-save prologue selesai, lalu keluar ke desktop.</li>
+            <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part I\users</code> di PC 2.</li>
+            <li>Masuk ke folder ID baru yang terbuat, lalu buka subfolder <code>savedata</code>.</li>
+            <li>Copy seluruh **folder** (<code>SAVEFILE00</code>, <code>SAVEFILE0P</code>, dll) dari folder <code>savedata</code> PC 1 dan paste (replace) ke folder <code>savedata</code> PC 2.</li>
         </ol>
     </div>
 
-    <!-- Marvel's Spider-Man Miles Morales -->
+    <!-- 2. The Last of Us Part II -->
     <div class="game-card">
-        <div class="game-title">2. Marvel's Spider-Man: Miles Morales</div>
-        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man Miles Morales\[SteamID64]\</code></p>
-        <p><strong>Isi File:</strong> <code>slot0-s.save</code>, backup 01-10, manual save, dan <code>-userprefs.save</code>.</p>
+        <div class="game-title">2. The Last of Us Part II (SteamRIP)</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\The Last of Us Part II\[SteamID]\savedata\</code></p>
+        <p><strong>Isi Folder:</strong> Subfolder <code>SAVEFILE00</code>, <code>SAVEFILE0A</code>, <code>SAVEFILE0P</code>, <code>SAVEFILE01</code>, dan <code>backup</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 hingga auto-save pertama selesai.</li>
-            <li>Buka <code>Documents\Marvel's Spider-Man Miles Morales</code> di PC 2.</li>
-            <li>Copy seluruh file di dalam folder angka PC 1 dan paste ke folder angka PC 2. <em>(Hapus <code>-userprefs.save</code> jika game crash karena beda monitor/GPU)</em>.</li>
+            <li>Jalankan game di PC 2 hingga auto-save pertama Jackson selesai.</li>
+            <li>Buka <code>Documents\The Last of Us Part II</code> di PC 2.</li>
+            <li>Buka folder ID Steam (misal: <code>76561197960271872</code>) &gt; subfolder <code>savedata</code> di PC 2.</li>
+            <li>Copy seluruh **folder** (<code>SAVEFILE...</code> dan <code>backup</code>) dari <code>savedata</code> PC 1 dan paste ke <code>savedata</code> PC 2.</li>
         </ol>
     </div>
 
-    <!-- Ghost of Tsushima -->
+    <!-- 3. Ghost of Tsushima -->
     <div class="game-card">
         <div class="game-title">3. Ghost of Tsushima DIRECTOR'S CUT</div>
         <p><strong>Lokasi Path:</strong> <code>Documents\Ghost of Tsushima DIRECTOR'S CUT\[SteamID64]\</code></p>
@@ -405,31 +407,31 @@
         </ol>
     </div>
 
-    <!-- The Last of Us Part II -->
+    <!-- 4. Marvel's Spider-Man 2 -->
     <div class="game-card">
-        <div class="game-title">4. The Last of Us Part II (SteamRIP)</div>
-        <p><strong>Lokasi Path:</strong> <code>Documents\The Last of Us Part II\[SteamID / Folder Angka]\</code></p>
-        <p><strong>Isi File:</strong> File slot save (<code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>, dll).</p>
+        <div class="game-title">4. Marvel's Spider-Man 2</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man 2\[SteamID64]\</code></p>
+        <p><strong>Isi File:</strong> <code>slot1-autosave.save</code>, backup 01-10, <code>slot1-manual-0.save</code>, dan <code>prefs-autosave.save</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 hingga auto-save pertama Jackson selesai.</li>
-            <li>Buka <code>Documents\The Last of Us Part II</code> di PC 2.</li>
-            <li>Copy seluruh file save dari folder angka PC 1 lalu paste ke folder angka PC 2.</li>
+            <li>Jalankan game di PC 2 hingga prologue awal selesai.</li>
+            <li>Buka <code>Documents\Marvel's Spider-Man 2</code> di PC 2.</li>
+            <li>Copy seluruh file save dari folder angka PC 1, lalu paste &amp; replace ke folder angka di PC 2.</li>
         </ol>
     </div>
 
-    <!-- The Last of Us Part I -->
+    <!-- 5. Marvel's Spider-Man Miles Morales -->
     <div class="game-card">
-        <div class="game-title">5. The Last of Us Part I</div>
-        <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\The Last of Us Part I\users\[ID]\savedata\</code></p>
-        <p><strong>Isi File:</strong> <code>SAVEFILE0P</code>, <code>SAVEDATA.BIN</code>, dll.</p>
+        <div class="game-title">5. Marvel's Spider-Man: Miles Morales</div>
+        <p><strong>Lokasi Path:</strong> <code>Documents\Marvel's Spider-Man Miles Morales\[SteamID64]\</code></p>
+        <p><strong>Isi File:</strong> <code>slot0-s.save</code>, backup 01-10, manual save, dan <code>-userprefs.save</code>.</p>
         <ol>
-            <li>Jalankan game di PC 2 sampai auto-save prologue selesai.</li>
-            <li>Buka <code>%USERPROFILE%\Saved Games\The Last of Us Part I\users</code> di PC 2.</li>
-            <li>Copy seluruh isi folder <code>savedata</code> dari PC 1 ke folder <code>savedata</code> PC 2.</li>
+            <li>Jalankan game di PC 2 hingga auto-save pertama selesai.</li>
+            <li>Buka <code>Documents\Marvel's Spider-Man Miles Morales</code> di PC 2.</li>
+            <li>Copy seluruh file di dalam folder angka PC 1 dan paste ke folder angka PC 2. <em>(Hapus <code>-userprefs.save</code> jika game crash karena beda monitor/GPU)</em>.</li>
         </ol>
     </div>
 
-    <!-- God of War Ragnarok -->
+    <!-- 6. God of War Ragnarok -->
     <div class="game-card">
         <div class="game-title">6. God of War Ragnarök</div>
         <p><strong>Lokasi Path:</strong> <code>C:\Users\[Username]\Saved Games\God of War Ragnarök\6144\</code></p>
@@ -441,7 +443,7 @@
         </ol>
     </div>
 
-    <!-- Resident Evil Series -->
+    <!-- 7. Resident Evil Series -->
     <div class="game-card">
         <div class="game-title">7. Resident Evil 4 Remake, RE 7, &amp; RE Village (RUNE / Steam)</div>
         <p><strong>Lokasi Path (Sesuai AppID):</strong></p>
@@ -458,7 +460,7 @@
         </ol>
     </div>
 
-    <!-- Resident Evil Requiem -->
+    <!-- 8. Resident Evil Requiem -->
     <div class="game-card">
         <div class="game-title">8. Resident Evil Requiem</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3764200\remote\win64_save\</code></p>
@@ -469,7 +471,7 @@
         </ol>
     </div>
 
-    <!-- Clair Obscur Expedition 33 -->
+    <!-- 9. Clair Obscur Expedition 33 -->
     <div class="game-card">
         <div class="game-title">9. Clair Obscur: Expedition 33</div>
         <p><strong>Lokasi Path:</strong> <code>%LocalAppData%\Sandfall\Saved\SaveGames\[SteamID]\Backup\</code></p>
@@ -481,7 +483,7 @@
         </ol>
     </div>
 
-    <!-- 007 First Light -->
+    <!-- 10. 007 First Light -->
     <div class="game-card">
         <div class="game-title">10. 007 First Light</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3768760\remote\</code></p>
@@ -493,7 +495,7 @@
         </ol>
     </div>
 
-    <!-- PRAGMATA -->
+    <!-- 11. PRAGMATA -->
     <div class="game-card">
         <div class="game-title">11. PRAGMATA</div>
         <p><strong>Lokasi Path:</strong> <code>%AppData%\Roaming\GSE Saves\3357650\remote\win64_save\</code></p>
@@ -514,7 +516,6 @@
         el.setAttribute('data-status', el.value);
     };
 
-    // 1. Fetch data from Firebase on startup
     async function loadData() {
         const statusText = document.getElementById('syncStatus');
         statusText.innerText = "Syncing from cloud...";
@@ -539,7 +540,6 @@
         }
     }
 
-    // 2. Save all current values to Firebase
     async function saveToCloud() {
         const statusText = document.getElementById('syncStatus');
         const syncBtn = document.getElementById('syncBtn');
@@ -569,7 +569,6 @@
         }
     }
 
-    // Update color dynamic styling
     document.querySelectorAll('.status-select').forEach(select => {
         select.addEventListener('change', (e) => updateColor(e.target));
     });
